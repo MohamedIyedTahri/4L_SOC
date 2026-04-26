@@ -1,0 +1,13 @@
+pandas
+numpy
+requests
+spacy
+scikit-learn
+sentence-transformers
+streamlit
+plotly
+torch
+xgboost
+joblib
+jupyter
+ipykernel

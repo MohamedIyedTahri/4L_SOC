@@ -1,0 +1,22 @@
+{
+    "threats": [
+        {
+            "threat": "CVE-2024-3400",
+            "severity": "CRITICAL",
+            "tactic": "Initial Access",
+            "description": "Unauthenticated RCE in Palo Alto GlobalProtect interface."
+        },
+        {
+            "threat": "win.vidar",
+            "severity": "HIGH",
+            "tactic": "Exfiltration",
+            "description": "Vidar Stealer active on IP 194.26.135.119 targeting browser credentials."
+        },
+        {
+            "threat": "js.clearfake",
+            "severity": "MEDIUM",
+            "tactic": "Execution",
+            "description": "Malicious Javascript distribution via compromised WordPress sites."
+        }
+    ]
+}

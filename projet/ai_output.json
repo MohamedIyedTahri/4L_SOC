@@ -1,0 +1,309 @@
+{
+  "metadata": {
+    "total_indicators": 162143,
+    "range": "1 Year",
+    "last_updated": "2026-04-26 05:23:21.636443"
+  },
+  "threats": [
+    {
+      "timestamp": "2026-04-26 01:39:55+00:00",
+      "value": "pieqt.bexlor-net.in.net",
+      "threat": "payload_delivery",
+      "source": "ThreatFox"
+    },
+    {
+      "timestamp": "2026-04-26 01:26:38+00:00",
+      "value": "treexw.bexlor-net.in.net",
+      "threat": "payload_delivery",
+      "source": "ThreatFox"
+    },
+    {
+      "timestamp": "2026-04-26 01:23:24+00:00",
+      "value": "emceeterrence.com",
+      "threat": "payload_delivery",
+      "source": "ThreatFox"
+    },
+    {
+      "timestamp": "2026-04-26 01:19:05+00:00",
+      "value": "day-g6qh.bexlor-net.in.net",
+      "threat": "payload_delivery",
+      "source": "ThreatFox"
+    },
+    {
+      "timestamp": "2026-04-26 01:13:10+00:00",
+      "value": "plag59o.bexlor-net.in.net",
+      "threat": "payload_delivery",
+      "source": "ThreatFox"
+    },
+    {
+      "timestamp": "2026-04-26 01:07:34+00:00",
+      "value": "terr-53p.bexlor-net.in.net",
+      "threat": "payload_delivery",
+      "source": "ThreatFox"
+    },
+    {
+      "timestamp": "2026-04-26 01:07:11+00:00",
+      "value": "depozit-siemens.ro",
+      "threat": "payload_delivery",
+      "source": "ThreatFox"
+    },
+    {
+      "timestamp": "2026-04-26 00:40:55+00:00",
+      "value": "fore-k6mz.dexon-node.in.net",
+      "threat": "payload_delivery",
+      "source": "ThreatFox"
+    },
+    {
+      "timestamp": "2026-04-26 00:35:31+00:00",
+      "value": "mens-tu.dexon-node.in.net",
+      "threat": "payload_delivery",
+      "source": "ThreatFox"
+    },
+    {
+      "timestamp": "2026-04-26 00:31:03+00:00",
+      "value": "https://tsc.gessoflex.com.br/",
+      "threat": "botnet_cc",
+      "source": "ThreatFox"
+    },
+    {
+      "timestamp": "2026-04-26 00:31:00+00:00",
+      "value": "tsc.gessoflex.com.br",
+      "threat": "botnet_cc",
+      "source": "ThreatFox"
+    },
+    {
+      "timestamp": "2026-04-26 00:28:53+00:00",
+      "value": "c0007.bizhomepass.kr",
+      "threat": "payload_delivery",
+      "source": "ThreatFox"
+    },
+    {
+      "timestamp": "2026-04-26 00:19:13+00:00",
+      "value": "fleuytfp.dexon-node.in.net",
+      "threat": "payload_delivery",
+      "source": "ThreatFox"
+    },
+    {
+      "timestamp": "2026-04-26 00:05:44+00:00",
+      "value": "etaknqgp.mivonex-serv.in.net",
+      "threat": "payload_delivery",
+      "source": "ThreatFox"
+    },
+    {
+      "timestamp": "2026-04-25 23:56:11+00:00",
+      "value": "enfa1p13.mivonex-serv.in.net",
+      "threat": "payload_delivery",
+      "source": "ThreatFox"
+    },
+    {
+      "timestamp": "2026-04-25 23:50:48+00:00",
+      "value": "haus-mp.mivonex-serv.in.net",
+      "threat": "payload_delivery",
+      "source": "ThreatFox"
+    },
+    {
+      "timestamp": "2026-04-25 23:44:45+00:00",
+      "value": "onli6sp.mivonex-serv.in.net",
+      "threat": "payload_delivery",
+      "source": "ThreatFox"
+    },
+    {
+      "timestamp": "2026-04-25 23:39:31+00:00",
+      "value": "comp-os4d.mivonex-serv.in.net",
+      "threat": "payload_delivery",
+      "source": "ThreatFox"
+    },
+    {
+      "timestamp": "2026-04-25 23:38:23+00:00",
+      "value": "87.106.168.15:7004",
+      "threat": "botnet_cc",
+      "source": "ThreatFox"
+    },
+    {
+      "timestamp": "2026-04-25 23:28:00+00:00",
+      "value": "soft-berg-6p.dex1lavel.in.net",
+      "threat": "payload_delivery",
+      "source": "ThreatFox"
+    },
+    {
+      "timestamp": "2026-04-25 23:22:43+00:00",
+      "value": "rouge-9.dex1lavel.in.net",
+      "threat": "payload_delivery",
+      "source": "ThreatFox"
+    },
+    {
+      "timestamp": "2026-04-25 23:12:40+00:00",
+      "value": "petit-fire-1.dex1lavel.in.net",
+      "threat": "payload_delivery",
+      "source": "ThreatFox"
+    },
+    {
+      "timestamp": "2026-04-25 23:07:14+00:00",
+      "value": "bleu-4.dex1lavel.in.net",
+      "threat": "payload_delivery",
+      "source": "ThreatFox"
+    },
+    {
+      "timestamp": "2026-04-25 22:59:12+00:00",
+      "value": "www.adrianmiller.co.za",
+      "threat": "payload_delivery",
+      "source": "ThreatFox"
+    },
+    {
+      "timestamp": "2026-04-25 22:57:37+00:00",
+      "value": "dark-land-7b.dex1lavel.in.net",
+      "threat": "payload_delivery",
+      "source": "ThreatFox"
+    },
+    {
+      "timestamp": "2026-04-25 22:53:05+00:00",
+      "value": "trucklinesfm.com",
+      "threat": "payload_delivery",
+      "source": "ThreatFox"
+    },
+    {
+      "timestamp": "2026-04-25 22:52:00+00:00",
+      "value": "haus-3.miv8soren.in.net",
+      "threat": "payload_delivery",
+      "source": "ThreatFox"
+    },
+    {
+      "timestamp": "2026-04-25 22:40:22+00:00",
+      "value": "vert-1.miv8soren.in.net",
+      "threat": "payload_delivery",
+      "source": "ThreatFox"
+    },
+    {
+      "timestamp": "2026-04-25 22:29:18+00:00",
+      "value": "noir-6.miv8soren.in.net",
+      "threat": "payload_delivery",
+      "source": "ThreatFox"
+    },
+    {
+      "timestamp": "2026-04-25 22:23:51+00:00",
+      "value": "fast-star-2x.miv8soren.in.net",
+      "threat": "payload_delivery",
+      "source": "ThreatFox"
+    },
+    {
+      "timestamp": "2026-04-25 22:23:24+00:00",
+      "value": "jakartaupdate.online",
+      "threat": "payload_delivery",
+      "source": "ThreatFox"
+    },
+    {
+      "timestamp": "2026-04-25 22:18:02+00:00",
+      "value": "open-9.nov2liren.in.net",
+      "threat": "payload_delivery",
+      "source": "ThreatFox"
+    },
+    {
+      "timestamp": "2026-04-25 22:12:38+00:00",
+      "value": "zeit-berg-4n.nov2liren.in.net",
+      "threat": "payload_delivery",
+      "source": "ThreatFox"
+    },
+    {
+      "timestamp": "2026-04-25 21:56:25+00:00",
+      "value": "soft-land-1.nov2liren.in.net",
+      "threat": "payload_delivery",
+      "source": "ThreatFox"
+    },
+    {
+      "timestamp": "2026-04-25 21:48:53+00:00",
+      "value": "rouge-3.nov2liren.in.net",
+      "threat": "payload_delivery",
+      "source": "ThreatFox"
+    },
+    {
+      "timestamp": "2026-04-25 21:44:27+00:00",
+      "value": "https://pulsegraph.xyz/t.188cfd3975db.js",
+      "threat": "payload_delivery",
+      "source": "ThreatFox"
+    },
+    {
+      "timestamp": "2026-04-25 21:43:41+00:00",
+      "value": "https://pulsegraph.xyz/ext.0ff2555835d3.js",
+      "threat": "payload_delivery",
+      "source": "ThreatFox"
+    },
+    {
+      "timestamp": "2026-04-25 21:43:11+00:00",
+      "value": "https://pulsegraph.xyz/ext-b.58316c304236.js",
+      "threat": "payload_delivery",
+      "source": "ThreatFox"
+    },
+    {
+      "timestamp": "2026-04-25 21:42:18+00:00",
+      "value": "https://pulsegraph.xyz/t.js",
+      "threat": "payload_delivery",
+      "source": "ThreatFox"
+    },
+    {
+      "timestamp": "2026-04-25 21:41:23+00:00",
+      "value": "pulsegraph.xyz",
+      "threat": "payload_delivery",
+      "source": "ThreatFox"
+    },
+    {
+      "timestamp": "2026-04-25 21:37:00+00:00",
+      "value": "haus-1.sylo3mer.in.net",
+      "threat": "payload_delivery",
+      "source": "ThreatFox"
+    },
+    {
+      "timestamp": "2026-04-25 21:33:38+00:00",
+      "value": "https://connectweb.chat/Secure.msi",
+      "threat": "payload_delivery",
+      "source": "ThreatFox"
+    },
+    {
+      "timestamp": "2026-04-25 21:33:09+00:00",
+      "value": "https://connectweb.chat/verify.html",
+      "threat": "payload_delivery",
+      "source": "ThreatFox"
+    },
+    {
+      "timestamp": "2026-04-25 21:32:46+00:00",
+      "value": "connectweb.chat",
+      "threat": "payload_delivery",
+      "source": "ThreatFox"
+    },
+    {
+      "timestamp": "2026-04-25 21:25:05+00:00",
+      "value": "dark-wald-5v.sylo3mer.in.net",
+      "threat": "payload_delivery",
+      "source": "ThreatFox"
+    },
+    {
+      "timestamp": "2026-04-25 21:10:02+00:00",
+      "value": "holz-berg-9.sylo3mer.in.net",
+      "threat": "payload_delivery",
+      "source": "ThreatFox"
+    },
+    {
+      "timestamp": "2026-04-25 21:08:07+00:00",
+      "value": "https://quilborne.org/c",
+      "threat": "payload_delivery",
+      "source": "ThreatFox"
+    },
+    {
+      "timestamp": "2026-04-25 21:07:50+00:00",
+      "value": "https://quilborne.org/g",
+      "threat": "payload_delivery",
+      "source": "ThreatFox"
+    },
+    {
+      "timestamp": "2026-04-25 21:07:22+00:00",
+      "value": "https://quilborne.org/t",
+      "threat": "payload_delivery",
+      "source": "ThreatFox"
+    },
+    {
+      "timestamp": "2026-04-25 21:06:55+00:00",
+      "value": "https://quilborne.org/file.js",
+      "threat": "payload_delivery",
+      "source": "ThreatFox"
+    }
+  ]
+}

@@ -1,0 +1,101 @@
+id,description,severity,tactic,source
+CVE-2024-1000,Vulnerability in Nginx component.,CRITICAL,Initial Access,CVE.org
+CVE-2024-1001,Vulnerability in Docker component.,HIGH,Execution,CVE.org
+CVE-2024-1002,Vulnerability in PostgreSQL component.,MEDIUM,Persistence,CVE.org
+CVE-2024-1003,Vulnerability in Jenkins component.,CRITICAL,Lateral Movement,CVE.org
+CVE-2024-1004,Vulnerability in Nginx component.,HIGH,Initial Access,CVE.org
+CVE-2024-1005,Vulnerability in Docker component.,MEDIUM,Execution,CVE.org
+CVE-2024-1006,Vulnerability in PostgreSQL component.,CRITICAL,Persistence,CVE.org
+CVE-2024-1007,Vulnerability in Jenkins component.,HIGH,Lateral Movement,CVE.org
+CVE-2024-1008,Vulnerability in Nginx component.,MEDIUM,Initial Access,CVE.org
+CVE-2024-1009,Vulnerability in Docker component.,CRITICAL,Execution,CVE.org
+CVE-2024-1010,Vulnerability in PostgreSQL component.,HIGH,Persistence,CVE.org
+CVE-2024-1011,Vulnerability in Jenkins component.,MEDIUM,Lateral Movement,CVE.org
+CVE-2024-1012,Vulnerability in Nginx component.,CRITICAL,Initial Access,CVE.org
+CVE-2024-1013,Vulnerability in Docker component.,HIGH,Execution,CVE.org
+CVE-2024-1014,Vulnerability in PostgreSQL component.,MEDIUM,Persistence,CVE.org
+CVE-2024-1015,Vulnerability in Jenkins component.,CRITICAL,Lateral Movement,CVE.org
+CVE-2024-1016,Vulnerability in Nginx component.,HIGH,Initial Access,CVE.org
+CVE-2024-1017,Vulnerability in Docker component.,MEDIUM,Execution,CVE.org
+CVE-2024-1018,Vulnerability in PostgreSQL component.,CRITICAL,Persistence,CVE.org
+CVE-2024-1019,Vulnerability in Jenkins component.,HIGH,Lateral Movement,CVE.org
+CVE-2024-1020,Vulnerability in Nginx component.,MEDIUM,Initial Access,CVE.org
+CVE-2024-1021,Vulnerability in Docker component.,CRITICAL,Execution,CVE.org
+CVE-2024-1022,Vulnerability in PostgreSQL component.,HIGH,Persistence,CVE.org
+CVE-2024-1023,Vulnerability in Jenkins component.,MEDIUM,Lateral Movement,CVE.org
+CVE-2024-1024,Vulnerability in Nginx component.,CRITICAL,Initial Access,CVE.org
+CVE-2024-1025,Vulnerability in Docker component.,HIGH,Execution,CVE.org
+CVE-2024-1026,Vulnerability in PostgreSQL component.,MEDIUM,Persistence,CVE.org
+CVE-2024-1027,Vulnerability in Jenkins component.,CRITICAL,Lateral Movement,CVE.org
+CVE-2024-1028,Vulnerability in Nginx component.,HIGH,Initial Access,CVE.org
+CVE-2024-1029,Vulnerability in Docker component.,MEDIUM,Execution,CVE.org
+CVE-2024-1030,Vulnerability in PostgreSQL component.,CRITICAL,Persistence,CVE.org
+CVE-2024-1031,Vulnerability in Jenkins component.,HIGH,Lateral Movement,CVE.org
+CVE-2024-1032,Vulnerability in Nginx component.,MEDIUM,Initial Access,CVE.org
+CVE-2024-1033,Vulnerability in Docker component.,CRITICAL,Execution,CVE.org
+CVE-2024-1034,Vulnerability in PostgreSQL component.,HIGH,Persistence,CVE.org
+CVE-2024-1035,Vulnerability in Jenkins component.,MEDIUM,Lateral Movement,CVE.org
+CVE-2024-1036,Vulnerability in Nginx component.,CRITICAL,Initial Access,CVE.org
+CVE-2024-1037,Vulnerability in Docker component.,HIGH,Execution,CVE.org
+CVE-2024-1038,Vulnerability in PostgreSQL component.,MEDIUM,Persistence,CVE.org
+CVE-2024-1039,Vulnerability in Jenkins component.,CRITICAL,Lateral Movement,CVE.org
+CVE-2024-1040,Vulnerability in Nginx component.,HIGH,Initial Access,CVE.org
+CVE-2024-1041,Vulnerability in Docker component.,MEDIUM,Execution,CVE.org
+CVE-2024-1042,Vulnerability in PostgreSQL component.,CRITICAL,Persistence,CVE.org
+CVE-2024-1043,Vulnerability in Jenkins component.,HIGH,Lateral Movement,CVE.org
+CVE-2024-1044,Vulnerability in Nginx component.,MEDIUM,Initial Access,CVE.org
+CVE-2024-1045,Vulnerability in Docker component.,CRITICAL,Execution,CVE.org
+CVE-2024-1046,Vulnerability in PostgreSQL component.,HIGH,Persistence,CVE.org
+CVE-2024-1047,Vulnerability in Jenkins component.,MEDIUM,Lateral Movement,CVE.org
+CVE-2024-1048,Vulnerability in Nginx component.,CRITICAL,Initial Access,CVE.org
+CVE-2024-1049,Vulnerability in Docker component.,HIGH,Execution,CVE.org
+CVE-2024-1050,Vulnerability in PostgreSQL component.,MEDIUM,Persistence,CVE.org
+CVE-2024-1051,Vulnerability in Jenkins component.,CRITICAL,Lateral Movement,CVE.org
+CVE-2024-1052,Vulnerability in Nginx component.,HIGH,Initial Access,CVE.org
+CVE-2024-1053,Vulnerability in Docker component.,MEDIUM,Execution,CVE.org
+CVE-2024-1054,Vulnerability in PostgreSQL component.,CRITICAL,Persistence,CVE.org
+CVE-2024-1055,Vulnerability in Jenkins component.,HIGH,Lateral Movement,CVE.org
+CVE-2024-1056,Vulnerability in Nginx component.,MEDIUM,Initial Access,CVE.org
+CVE-2024-1057,Vulnerability in Docker component.,CRITICAL,Execution,CVE.org
+CVE-2024-1058,Vulnerability in PostgreSQL component.,HIGH,Persistence,CVE.org
+CVE-2024-1059,Vulnerability in Jenkins component.,MEDIUM,Lateral Movement,CVE.org
+CVE-2024-1060,Vulnerability in Nginx component.,CRITICAL,Initial Access,CVE.org
+CVE-2024-1061,Vulnerability in Docker component.,HIGH,Execution,CVE.org
+CVE-2024-1062,Vulnerability in PostgreSQL component.,MEDIUM,Persistence,CVE.org
+CVE-2024-1063,Vulnerability in Jenkins component.,CRITICAL,Lateral Movement,CVE.org
+CVE-2024-1064,Vulnerability in Nginx component.,HIGH,Initial Access,CVE.org
+CVE-2024-1065,Vulnerability in Docker component.,MEDIUM,Execution,CVE.org
+CVE-2024-1066,Vulnerability in PostgreSQL component.,CRITICAL,Persistence,CVE.org
+CVE-2024-1067,Vulnerability in Jenkins component.,HIGH,Lateral Movement,CVE.org
+CVE-2024-1068,Vulnerability in Nginx component.,MEDIUM,Initial Access,CVE.org
+CVE-2024-1069,Vulnerability in Docker component.,CRITICAL,Execution,CVE.org
+CVE-2024-1070,Vulnerability in PostgreSQL component.,HIGH,Persistence,CVE.org
+CVE-2024-1071,Vulnerability in Jenkins component.,MEDIUM,Lateral Movement,CVE.org
+CVE-2024-1072,Vulnerability in Nginx component.,CRITICAL,Initial Access,CVE.org
+CVE-2024-1073,Vulnerability in Docker component.,HIGH,Execution,CVE.org
+CVE-2024-1074,Vulnerability in PostgreSQL component.,MEDIUM,Persistence,CVE.org
+CVE-2024-1075,Vulnerability in Jenkins component.,CRITICAL,Lateral Movement,CVE.org
+CVE-2024-1076,Vulnerability in Nginx component.,HIGH,Initial Access,CVE.org
+CVE-2024-1077,Vulnerability in Docker component.,MEDIUM,Execution,CVE.org
+CVE-2024-1078,Vulnerability in PostgreSQL component.,CRITICAL,Persistence,CVE.org
+CVE-2024-1079,Vulnerability in Jenkins component.,HIGH,Lateral Movement,CVE.org
+CVE-2024-1080,Vulnerability in Nginx component.,MEDIUM,Initial Access,CVE.org
+CVE-2024-1081,Vulnerability in Docker component.,CRITICAL,Execution,CVE.org
+CVE-2024-1082,Vulnerability in PostgreSQL component.,HIGH,Persistence,CVE.org
+CVE-2024-1083,Vulnerability in Jenkins component.,MEDIUM,Lateral Movement,CVE.org
+CVE-2024-1084,Vulnerability in Nginx component.,CRITICAL,Initial Access,CVE.org
+CVE-2024-1085,Vulnerability in Docker component.,HIGH,Execution,CVE.org
+CVE-2024-1086,Vulnerability in PostgreSQL component.,MEDIUM,Persistence,CVE.org
+CVE-2024-1087,Vulnerability in Jenkins component.,CRITICAL,Lateral Movement,CVE.org
+CVE-2024-1088,Vulnerability in Nginx component.,HIGH,Initial Access,CVE.org
+CVE-2024-1089,Vulnerability in Docker component.,MEDIUM,Execution,CVE.org
+CVE-2024-1090,Vulnerability in PostgreSQL component.,CRITICAL,Persistence,CVE.org
+CVE-2024-1091,Vulnerability in Jenkins component.,HIGH,Lateral Movement,CVE.org
+CVE-2024-1092,Vulnerability in Nginx component.,MEDIUM,Initial Access,CVE.org
+CVE-2024-1093,Vulnerability in Docker component.,CRITICAL,Execution,CVE.org
+CVE-2024-1094,Vulnerability in PostgreSQL component.,HIGH,Persistence,CVE.org
+CVE-2024-1095,Vulnerability in Jenkins component.,MEDIUM,Lateral Movement,CVE.org
+CVE-2024-1096,Vulnerability in Nginx component.,CRITICAL,Initial Access,CVE.org
+CVE-2024-1097,Vulnerability in Docker component.,HIGH,Execution,CVE.org
+CVE-2024-1098,Vulnerability in PostgreSQL component.,MEDIUM,Persistence,CVE.org
+CVE-2024-1099,Vulnerability in Jenkins component.,CRITICAL,Lateral Movement,CVE.org
