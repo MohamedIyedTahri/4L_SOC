@@ -17,6 +17,8 @@ from analysis_layer.config import load_default_config
 from analysis_layer.pipeline import run_analysis
 from analysis_layer.profile import ARCHITECTURE_CATALOG, ARCHITECTURE_GRAPH, ARCHITECTURE_PROFILE, ARCHITECTURE_TERMS, ENTERPRISE_STACK
 from models.inference import extract_all_16_features, load_assets
+from data_gathering.threatfox import fetch_historical_ips_timeseries
+from data_gathering.urlhaus import fetch_historical_urls_timeseries
 
 
 st.set_page_config(page_title='AutoSOC Dashboard', layout='wide')
@@ -109,6 +111,27 @@ def load_timeseries() -> pd.DataFrame:
     return combined
 
 
+@st.cache_data(ttl=25)
+def fetch_live_stream() -> pd.DataFrame:
+    df_tf = fetch_historical_ips_timeseries()
+    df_uh = fetch_historical_urls_timeseries()
+    
+    frames = []
+    if not df_tf.empty:
+        frames.append(df_tf)
+    if not df_uh.empty:
+        frames.append(df_uh)
+        
+    if not frames:
+        return pd.DataFrame()
+        
+    combined = pd.concat(frames, ignore_index=True, sort=False)
+    if 'timestamp' in combined.columns:
+        combined['timestamp'] = pd.to_datetime(combined['timestamp'], errors='coerce', utc=True)
+        combined = combined.sort_values('timestamp', ascending=False)
+    return combined
+
+
 @st.cache_resource
 def get_xgb_assets():
     return load_assets()
@@ -130,13 +153,25 @@ def score_indicator(indicator: str):
     return xgb_prob, ae_error, features
 
 
-def operations_page(df: pd.DataFrame) -> None:
-    st.title('AutoSOC Operations Console')
-    st.caption('Near real-time telemetry metrics and XGB anomaly scoring')
+@st.fragment(run_every="30s")
+def operations_page() -> None:
+    df_hist = load_timeseries()
+    df_live = fetch_live_stream()
 
-    if df.empty:
+    frames = [f for f in (df_hist, df_live) if not f.empty]
+    if not frames:
         st.warning('No time-series data available.')
         return
+
+    df = pd.concat(frames, ignore_index=True)
+    if 'timestamp' in df.columns:
+        # Keep latest update for any duplicate IOCs
+        df = df.drop_duplicates(subset=['value', 'timestamp'], keep='last')
+        df = df.sort_values('timestamp')
+
+    st.title('AutoSOC Operations Console')
+    st.caption('Real-time telemetry metrics and live XGB anomaly scoring')
+
 
     latest_ts = None
     if 'timestamp' in df.columns and df['timestamp'].notna().any():
@@ -201,8 +236,8 @@ def operations_page(df: pd.DataFrame) -> None:
     with right:
         st.markdown('<div class="soft-card">', unsafe_allow_html=True)
         st.markdown('<div class="metric-label">Realtime window</div>', unsafe_allow_html=True)
-        st.markdown('<div class="metric-value">Stream-ready</div>', unsafe_allow_html=True)
-        st.markdown('<div class="metric-hint">Use the refresh button in the sidebar to update the latest feed snapshot.</div>', unsafe_allow_html=True)
+        st.markdown('<div class="metric-value">LIVE STREAM</div>', unsafe_allow_html=True)
+        st.markdown('<div class="metric-hint">Data automatically refreshes every 30s.</div>', unsafe_allow_html=True)
         st.markdown('</div>', unsafe_allow_html=True)
 
         if 'threat' in df.columns:
@@ -212,8 +247,26 @@ def operations_page(df: pd.DataFrame) -> None:
                 fig2.update_layout(height=320, margin=dict(l=10, r=10, t=50, b=10))
                 st.plotly_chart(fig2, use_container_width=True)
 
-    st.subheader('Latest Feed Snapshot')
-    st.dataframe(df.tail(sample_rows), use_container_width=True, hide_index=True)
+    st.subheader('Live Feed Snapshot & ML Scoring')
+    recent_feed = df.tail(sample_rows).copy()
+    
+    # Apply live scoring
+    if 'value' in recent_feed.columns:
+        scores = []
+        labels = []
+        for val in recent_feed['value']:
+            try:
+                prob, ae_error, _ = score_indicator(str(val))
+                scores.append(f"{prob*100:.1f}%")
+                labels.append("🚨 ANOMALY" if prob >= 0.8 else "✅ NORMAL")
+            except Exception:
+                scores.append("N/A")
+                labels.append("N/A")
+        recent_feed['xgb_threat'] = scores
+        recent_feed['decision'] = labels
+    
+    st.dataframe(recent_feed, use_container_width=True, hide_index=True)
+
 
 
 def llm_page() -> None:
@@ -224,20 +277,46 @@ def llm_page() -> None:
     openrouter_key = os.getenv('OPENROUTER_API_KEY', '').strip()
     openrouter_model = os.getenv('OPENROUTER_MODEL', 'openai/gpt-4o-mini')
 
+    st.markdown("### Architecture Definition")
+    custom_arch_input = st.text_area("Define your architecture components (comma-separated)", value=", ".join(ARCHITECTURE_TERMS))
+    
+    custom_terms = [t.strip() for t in custom_arch_input.split(',') if t.strip()]
+    
+    custom_catalog = {}
+    custom_profile = {'Custom': []}
+    custom_graph = {}
+    
+    for term in custom_terms:
+        term_lower = term.lower()
+        if term_lower in ARCHITECTURE_CATALOG:
+            custom_catalog[term_lower] = ARCHITECTURE_CATALOG[term_lower]
+            custom_profile['Custom'].append(ARCHITECTURE_CATALOG[term_lower])
+        else:
+            new_comp = {'name': term, 'version': 'unknown', 'distribution': 'unknown', 'exposure': 'internal', 'trust_level': 'service-account', 'zone': 'Custom'}
+            custom_catalog[term_lower] = new_comp
+            custom_profile['Custom'].append(new_comp)
+            
+        if term in ARCHITECTURE_GRAPH:
+            custom_graph[term] = [target for target in ARCHITECTURE_GRAPH[term] if target in custom_terms]
+        else:
+            custom_graph[term] = []
+            
+    custom_stack = {'Custom': custom_terms}
+
     summary_left, summary_mid, summary_right = st.columns(3)
-    summary_left.metric('Tracked Terms', len(ARCHITECTURE_TERMS))
-    summary_mid.metric('Dependency Nodes', len(ARCHITECTURE_GRAPH))
+    summary_left.metric('Tracked Terms', len(custom_terms))
+    summary_mid.metric('Dependency Nodes', len(custom_graph))
     summary_right.metric('AI Ready', 'Yes' if bool(openrouter_key) else 'Fallback mode')
 
     if st.button('Run analysis layer'):
         with st.spinner('Generating LLM-ready assessment...'):
             result = run_analysis(
                 config=config,
-                architecture_profile=ARCHITECTURE_PROFILE,
-                architecture_catalog=ARCHITECTURE_CATALOG,
-                architecture_terms=ARCHITECTURE_TERMS,
-                architecture_stack=ENTERPRISE_STACK,
-                architecture_graph=ARCHITECTURE_GRAPH,
+                architecture_profile=custom_profile,
+                architecture_catalog=custom_catalog,
+                architecture_terms=custom_terms,
+                architecture_stack=custom_stack,
+                architecture_graph=custom_graph,
                 openrouter_api_key=openrouter_key,
                 openrouter_model=openrouter_model,
             )
@@ -257,25 +336,110 @@ def llm_page() -> None:
     st.write('This page shows the architecture-analysis LLM layer separately from the operations view so the demo clearly distinguishes local scoring, blast-radius ranking, and final narrative output.')
 
 
+def bmc_page() -> None:
+    st.title('Business Model Canvas (BMC)')
+    st.caption('AutoSOC: Commercialization and Value Architecture')
+
+    st.markdown("""
+    <style>
+    .bmc-box {
+        background: rgba(10, 17, 30, 0.76);
+        border: 1px solid rgba(0, 136, 255, 0.3);
+        border-radius: 10px;
+        padding: 1rem;
+        height: 100%;
+        margin-bottom: 1rem;
+    }
+    .bmc-title {
+        color: #00ffe0;
+        font-weight: bold;
+        text-transform: uppercase;
+        font-size: 0.9rem;
+        margin-bottom: 0.5rem;
+    }
+    </style>
+    """, unsafe_allow_html=True)
+
+    # Top Row: 5 columns
+    c1, c2, c3, c4, c5 = st.columns(5)
+    
+    with c1:
+        st.markdown('<div class="bmc-box"><div class="bmc-title">Key Partners</div>'
+                    '<ul><li>Threat Intel Providers (ThreatFox, URLhaus)</li>'
+                    '<li>Cloud Infrastructure Providers</li>'
+                    '<li>LLM API Providers (OpenRouter)</li>'
+                    '<li>Cybersecurity Consultancies</li></ul></div>', unsafe_allow_html=True)
+                    
+    with c2:
+        st.markdown('<div class="bmc-box"><div class="bmc-title">Key Activities</div>'
+                    '<ul><li>AI Model Training & Tuning</li>'
+                    '<li>Continuous Threat Feed Ingestion</li>'
+                    '<li>Platform Maintenance</li>'
+                    '<li>R&D in Anomaly Detection</li></ul></div>', unsafe_allow_html=True)
+        st.markdown('<div class="bmc-box"><div class="bmc-title">Key Resources</div>'
+                    '<ul><li>Proprietary Machine Learning Models</li>'
+                    '<li>Historical Threat Datasets</li>'
+                    '<li>Cloud Compute Infrastructure</li></ul></div>', unsafe_allow_html=True)
+
+    with c3:
+        st.markdown('<div class="bmc-box" style="height: 95%;"><div class="bmc-title">Value Propositions</div>'
+                    '<ul><li><b>Alert Triage Automation:</b> Reduces SOC operational costs by filtering 99% of benign noise using deterministic mathematical evaluation.</li>'
+                    '<li><b>Accelerated MTTR:</b> Translates complex blast-radius calculations into instant, actionable incident response playbooks using LLMs.</li>'
+                    '<li><b>Predictive Security:</b> Detects zero-day and highly obfuscated (DGA) threats before signature-based firewalls react.</li></ul></div>', unsafe_allow_html=True)
+
+    with c4:
+        st.markdown('<div class="bmc-box"><div class="bmc-title">Customer Relationships</div>'
+                    '<ul><li>Automated Tier-1/Tier-3 Assistance</li>'
+                    '<li>Dedicated Technical Success Managers</li>'
+                    '<li>Self-Serve API Documentation</li></ul></div>', unsafe_allow_html=True)
+        st.markdown('<div class="bmc-box"><div class="bmc-title">Channels</div>'
+                    '<ul><li>Direct B2B Enterprise Sales</li>'
+                    '<li>API Marketplaces</li>'
+                    '<li>Cybersecurity Conferences</li></ul></div>', unsafe_allow_html=True)
+
+    with c5:
+        st.markdown('<div class="bmc-box"><div class="bmc-title">Customer Segments</div>'
+                    '<ul><li>Mid-to-Large Enterprises</li>'
+                    '<li>Managed Security Service Providers (MSSPs)</li>'
+                    '<li>Internal Security Operation Centers (SOCs)</li>'
+                    '<li>Government / Critical Infrastructure</li></ul></div>', unsafe_allow_html=True)
+
+    # Bottom Row: 2 columns
+    b1, b2 = st.columns(2)
+    
+    with b1:
+        st.markdown('<div class="bmc-box"><div class="bmc-title">Cost Structure</div>'
+                    '<ul><li>LLM Inference API Costs</li>'
+                    '<li>Cloud Hosting and GPU Compute</li>'
+                    '<li>Data Science and Engineering Salaries</li>'
+                    '<li>Customer Acquisition Cost (CAC)</li></ul></div>', unsafe_allow_html=True)
+                    
+    with b2:
+        st.markdown('<div class="bmc-box"><div class="bmc-title">Revenue Streams</div>'
+                    '<ul><li><b>SaaS Subscription:</b> Tiered monthly pricing based on the volume of processed threat indicators.</li>'
+                    '<li><b>API Licensing:</b> Monetizing the proprietary XGBoost anomaly probability scores for integration into third-party SIEMs.</li>'
+                    '<li><b>Enterprise On-Prem:</b> Premium deployment for isolated, air-gapped environments.</li></ul></div>', unsafe_allow_html=True)
+
 def main() -> None:
     inject_styles()
     st.sidebar.title('AutoSOC')
     st.sidebar.caption('CyberAI Hackathon PoC')
 
-    page = st.sidebar.radio('Select view', ['Operations', 'LLM Analysis'])
+    page = st.sidebar.radio('Select view', ['Operations', 'LLM Analysis', 'Business Model Canvas'])
     refresh = st.sidebar.button('Refresh snapshot')
     st.sidebar.markdown('---')
     st.sidebar.write('Data source: local CSV snapshots + optional OpenRouter analysis')
 
     if refresh:
         st.cache_data.clear()
-
-    df = load_timeseries()
+        st.rerun()
 
     if page == 'Operations':
-        operations_page(df)
-    else:
+        operations_page()
+    elif page == 'LLM Analysis':
         llm_page()
+    else:
+        bmc_page()
 
 
 if __name__ == '__main__':

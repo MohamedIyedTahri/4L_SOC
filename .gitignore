@@ -29,3 +29,6 @@ Thumbs.db
 
 # Local notebooks and generated artifacts that should be reviewed before commit
 projet/__pycache__/
+.env
+*.joblib
+*.zip

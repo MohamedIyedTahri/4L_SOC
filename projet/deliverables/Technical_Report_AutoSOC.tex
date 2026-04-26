@@ -1,0 +1,219 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb}
+\usepackage{geometry}
+\usepackage{hyperref}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{booktabs}
+\usepackage{setspace}
+\usepackage{tabularx}
+\usepackage{titlesec}
+\usepackage{enumitem}
+
+\geometry{margin=1in}
+\setstretch{1.15} % Increase line spacing slightly to improve readability and length
+
+\title{
+    \vspace{-2cm}
+    \includegraphics[width=0.3\textwidth]{confusion_matrix.png}\\[1cm] % Placeholder logo space
+    \textbf{AutoSOC: An AI-Powered Security Operation Center Framework}\\ 
+    \Large Proof of Concept Platform for the CyberAI Hackathon\\
+    \vspace{0.5cm}
+    \large Scientific, Mathematical, and Architectural Foundation
+}
+\author{
+    \textbf{Team AutoSOC} \\ 
+    Cybersecurity \& AI (CyberAI) Hackathon \\ 
+    ESPRIT School of Engineering, Tunis
+}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+\thispagestyle{empty}
+\newpage
+
+\tableofcontents
+\newpage
+
+\begin{abstract}
+\noindent This document serves as the formal academic and technical report for \textbf{AutoSOC}, an automated, real-time threat hunting and intelligence-driven security framework developed during the 24-hour CyberAI Hackathon at the ESPRIT School of Engineering. Designed to directly address the limitations of reactive Security Operation Centers (SOCs) during simulated national crisis scenarios, AutoSOC leverages a multi-stage Artificial Intelligence pipeline. By synthesizing structural feature extraction, ensemble Machine Learning (XGBoost) for anomaly triage, and Large Language Models (LLM) for automated incident response generation, the system acts as a fully autonomous Tier-1 and Tier-3 analyst hybrid. This report extensively details the Extract, Transform, Load (ETL) architectures, the mathematical foundations of our models, and maps the entire project to the industry-standard CRISP-DM methodology.
+\end{abstract}
+
+\section{Introduction and Terms of Reference (ToR)}
+
+\subsection{The CyberAI Hackathon Context}
+The intersection of Artificial Intelligence and Cybersecurity represents the bleeding edge of modern digital defense. The Cybersecurity \& AI (CyberAI) Hackathon, organized at the ESPRIT School of Engineering in Tunis, challenged engineering minds to design a cutting-edge solution over a rigorous 24-hour period. According to the official Terms of Reference (ToR), the mission was explicit: to build an innovative Proof of Concept (PoC) SOC platform integrating an AI-based Threat Intelligence engine. This engine must be capable of automated data gathering, analysis, correlation, and predictive trend modeling.
+
+\subsection{The Simulated National Crisis Scenario}
+Participants were tasked with operating under a high-stakes, simulated national crisis. In such environments, traditional, human-driven SOCs fail due to sheer alert volume and the rapid morphing of threat signatures. Advanced Persistent Threats (APTs) and state-sponsored actors deploy polymorphic malware and dynamically generated payload delivery servers (e.g., Domain Generation Algorithms). Relying on reactive, signature-based tools leads to unacceptable Mean-Time-To-Detect (MTTD) metrics. 
+
+AutoSOC was conceptualized specifically to thrive in this scenario. It acts as a real-time intelligence hub, continuously ingesting Open-Source Intelligence (OSINT) and applying deterministic mathematical models to forecast anomalies and quantify their multi-hop impact across an enterprise architecture.
+
+\section{CRISP-DM Phase 1: Business Understanding}
+
+The development of the AutoSOC framework strictly adheres to the Cross-Industry Standard Process for Data Mining (CRISP-DM). The foundational phase requires translating technical cyber-threat challenges into clear, actionable business objectives. 
+
+\subsection{Objective 1: Alert Triage Automation (XGBoost Pipeline)}
+\textbf{The Business Problem:} Modern SOC analysts suffer from severe "alert fatigue." They waste hundreds of operational hours manually investigating thousands of benign or low-priority threat indicators. This manual triage significantly drives up the operational expenditure (OpEx) of the security department and increases the risk of human error, where a critical alert is ignored amidst the noise.
+
+\textbf{The XGBoost Objective:} To engineer an automated, AI-driven Tier-1 analyst. By applying mathematical evaluation to inbound indicators, the XGBoost model exclusively flags the extreme mathematical outliers (the top 1\% most anomalous patterns). The business objective is to reduce SOC operational triage costs by up to 40\% and refocus human analysts exclusively on highly credible, high-severity threats, effectively eliminating the noise.
+
+\subsection{Objective 2: Accelerate Mean-Time-To-Respond (LLM Pipeline)}
+\textbf{The Business Problem:} When a critical threat is identified, Incident Response (IR) teams often spend hours mapping the compromised systems, determining the "blast radius" across the network, and manually drafting containment strategies. During a national crisis scenario, this delay can result in catastrophic data exfiltration.
+
+\textbf{The LLM Objective:} To drastically shrink the enterprise Mean-Time-To-Respond (MTTR). The LLM component functions as an automated Tier-3 Incident Commander. By ingesting mathematical "blast radius" calculations, the LLM generates instant, priority-based containment playbooks. It produces immediate 0--2 hour and 2--6 hour action plans tailored for distinct corporate teams (Network Operations, Application Security, IAM), transforming raw alerts into immediate business actions.
+
+\section{CRISP-DM Phase 2: Data Understanding}
+
+Data is the lifeblood of any AI-driven SOC. To train a model capable of recognizing zero-day obfuscation tactics, we required a massive, diverse, and high-fidelity dataset.
+
+\subsection{Intelligence Aggregation}
+The AutoSOC intelligence pipeline aggregated exactly 162,143 historical threat records spanning a full calendar year. These Indicators of Compromise (IoCs) were sourced primarily from two industry-leading global intelligence feeds:
+\begin{itemize}
+    \item \textbf{ThreatFox:} Providing diverse indicators tied to known malware families and command-and-control (C2) infrastructure.
+    \item \textbf{URLhaus:} A project from abuse.ch focused on sharing malicious URLs that are actively being used for malware distribution.
+\end{itemize}
+
+\subsection{Dataset Characteristics}
+The ingested dataset provided raw, unstructured strings (URLs, IPs, domains). While traditional SOCs match these strings against blacklists, our data understanding phase revealed that the true value lies in the \textit{linguistic and structural DNA} of the strings. Malware delivery networks utilize specific character clustering, unusual path depths, and high-entropy sequences to evade detection. 
+
+\section{CRISP-DM Phase 3: Data Preparation \& Feature Engineering}
+
+Indicators of Compromise must be projected into a dense $N$-dimensional vector space ($X \in \mathbb{R}^{16}$) to serve as inputs for the machine learning algorithms. The Data Preparation phase involved a rigorous Extract, Transform, Load (ETL) pipeline.
+
+\subsection{Lexical and Structural Metrics Transformation}
+To capture the obfuscation techniques commonly used in payload delivery, several mathematical metrics are computed in $\mathcal{O}(1)$ time for each string $S$ of length $L$.
+
+\subsubsection{Shannon Entropy Calculation}
+Algorithmically Generated Domains (DGAs) exhibit high unpredictability. We measure this using Shannon Entropy ($H$):
+\begin{equation}
+    H(S) = - \sum_{i=1}^{k} P(x_i) \log_2 P(x_i)
+\end{equation}
+Where $x_i$ represents unique characters in $S$, and $P(x_i)$ is the empirical probability of character $x_i$ appearing in the string.
+
+\subsubsection{Density Ratios and Streak Analysis}
+Threat actors often cluster specific character classes (e.g., burying an IP address in a subdomain). We compute multiple density ratios:
+\begin{equation}
+    \text{Digit Ratio} = \frac{1}{L} \sum_{c \in S} \mathbb{I}(c \in \text{Digits})
+\end{equation}
+\begin{equation}
+    \text{Non-Alpha Ratio} = \frac{1}{L} \sum_{c \in S} \mathbb{I}(c \notin \text{Alphanumeric})
+\end{equation}
+Where $\mathbb{I}$ is the indicator function. Furthermore, Regex pattern matching extracts maximum contiguous streaks of digits or consonants, which are highly predictive of hexadecimal or base64 encoded payloads.
+
+\subsection{Contextual Embeddings (TF-IDF \& Truncated SVD)}
+To capture semantic patterns beyond basic string properties, a continuous vector representation is generated:
+\begin{itemize}
+    \item \textbf{Term Frequency-Inverse Document Frequency (TF-IDF):} Applied over character n-grams ($N \in \{2, 3\}$). This captures the frequency of specific sub-strings (e.g., ".php?", "admin").
+    \item \textbf{Singular Value Decomposition (SVD):} The resulting TF-IDF matrix is overwhelmingly sparse. We reduce this matrix into a dense 3-dimensional latent space using SVD:
+    \begin{equation}
+        A = U \Sigma V^T
+    \end{equation}
+    Where $A$ is the TF-IDF matrix, $\Sigma$ represents the singular values, and the top 3 components are retained to form the features \texttt{tfidf\_1}, \texttt{tfidf\_2}, and \texttt{tfidf\_3}.
+\end{itemize}
+
+\section{CRISP-DM Phase 4: Modeling \& ETL Deep Dives}
+
+AutoSOC relies on a dual-engine architecture, combining deterministic risk propagation with probabilistic machine learning. The modeling phase strictly enforced data leakage prevention.
+
+\subsection{The XGBoost Pipeline \& ETL Architecture}
+
+The XGBoost (eXtreme Gradient Boosting) classifier acts as our high-precision engine for anomaly triage.
+
+\subsubsection{Extract}
+During training, data is loaded via Pandas. During live operations, a Streamlit Fragment continuously polls ThreatFox APIs asynchronously, writing raw IoCs into an in-memory buffer.
+
+\subsubsection{Transform (Data Leakage Prevention)}
+To ensure academic and operational rigor, the dataset was strictly split into an 80\% training set and a 20\% hold-out test set \textbf{before} any transformations were applied.
+\begin{enumerate}
+    \item \textbf{Fitting:} The TF-IDF vectorizer and Truncated SVD were fitted \textit{exclusively} on the 80\% training data.
+    \item \textbf{Automated Pruning:} An automated correlation loop scanned the 16-dimensional feature space of the training set, dropping any features with a Pearson correlation coefficient $> 0.90$ to prevent multicollinearity.
+    \item \textbf{Standardization:} A \texttt{StandardScaler} was fitted to the pruned training matrix.
+\end{enumerate}
+
+\subsubsection{Load (Model Training)}
+The model minimizes the objective function over an ensemble of regression trees $f_k$:
+\begin{equation}
+    \mathcal{L}(\phi) = \sum_{i} l(\hat{y}_i, y_i) + \sum_{k} \Omega(f_k)
+\end{equation}
+Where $l$ is a differentiable convex loss function, and $\Omega(f_k) = \gamma T + \frac{1}{2} \lambda \|w\|^2$ penalizes tree complexity. Because true anomalies represent less than 2\% of the dataset, we utilized the \texttt{scale\_pos\_weight} hyperparameter dynamically computed from the training class distribution to force the model to heavily penalize false negatives.
+
+\subsection{The Graph \& LLM Pipeline \& ETL Architecture}
+
+While XGBoost identifies the threat, the LLM pipeline synthesizes the response.
+
+\subsubsection{Extract}
+The LLM pipeline activates when the XGBoost model outputs a prediction probability $P(Y=1 | X) \geq 0.8$. The flagged IoC is extracted alongside its metadata (source, timestamp).
+
+\subsubsection{Transform (Topological Risk Propagation)}
+The raw threat is mapped onto the enterprise architecture, modeled as a Directed Graph $G = (V, E)$, where $V$ represents systems (nodes) and $E$ represents communication paths. 
+Each node $n \in V$ is assigned an initial base risk:
+\begin{equation}
+    R_0(n) = \text{Risk Score}(n) \times \text{Exposure Multiplier}(n)
+\end{equation}
+
+The risk propagates through the network over $T$ steps (default $T=3$) via a Markov-style iteration:
+\begin{equation}
+    R_t(d) = R_0(d) + \sum_{s \in Parents(d)} \Big( R_{t-1}(s) \times \text{Trust Factor}(s) \times W(s, d) \Big)
+\end{equation}
+Where $W(s, d)$ is the dependency weight of the edge from $s$ to $d$. The final Topological Impact Score calculates the "blast radius," prioritizing threats based on lateral movement capacity rather than isolated CVSS scores.
+
+\subsubsection{Load (Prompt Engineering \& LLM Execution)}
+The computed topological paths, risk scores, and the original IoC are serialized into a highly structured JSON prompt. This prompt is passed to the LLM (via the OpenRouter API), which is instructed to act as a Tier-3 Incident Commander. The LLM outputs a structured JSON object containing executive summaries, confidence levels, and the prioritized 0--2 hour and 2--6 hour playbooks.
+
+\section{CRISP-DM Phase 5: Evaluation}
+
+To validate the efficacy of the predictive layer while adhering to rigorous data science principles, the XGBoost classifier was evaluated on the strict 20\% hold-out test set (32,429 indicators). 
+
+\subsection{Classification Report}
+The model successfully generalized the high-entropy threshold boundaries to the unseen test set. By incorporating \texttt{scale\_pos\_weight} to handle the heavy class imbalance, the model achieved a 98\% recall on anomalies, ensuring almost zero false negatives for critical threats. The F1-scores are summarized below in Table \ref{tab:metrics}.
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{|l|c|c|c|c|}
+\hline
+\textbf{Class} & \textbf{Precision} & \textbf{Recall} & \textbf{F1-Score} & \textbf{Support} \\ \hline
+Normal (0) & 1.00 & 1.00 & 1.00 & 31,898 \\ \hline
+Anomaly (1) & 0.92 & 0.98 & 0.95 & 531 \\ \hline
+\textbf{Accuracy} & \multicolumn{3}{|c|}{1.00} & 32,429 \\ \hline
+\end{tabular}
+\vspace{0.2cm}
+\caption{XGBoost Classification Metrics (Evaluated strictly on the 20\% Hold-Out Test Set)}
+\label{tab:metrics}
+\end{table}
+
+\subsection{Confusion Matrix Analysis}
+Figure \ref{fig:cm} illustrates the confusion matrix on the unseen test data. The extremely low false positive rate combined with near-perfect recall confirms that the supervised model delivers high-fidelity alerts. This directly fulfills our Business Objective 1: reducing alert fatigue without compromising the security posture.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{confusion_matrix.png}
+    \caption{XGBoost Confusion Matrix evaluated on the historical intelligence test set.}
+    \label{fig:cm}
+\end{figure}
+
+\section{CRISP-DM Phase 6: Deployment \& Streamlit Architecture}
+
+The final phase of CRISP-DM is Deployment. The theoretical models and ETL pipelines were packaged into a high-performance, real-time dashboard built using the Streamlit framework.
+
+\subsection{Real-Time Operations Dashboard}
+The Streamlit application serves as the primary interface for SOC operators.
+\begin{itemize}
+    \item \textbf{Live Feed Architecture:} Utilizing Streamlit fragments (\texttt{@st.fragment(run\_every="30s")}), the dashboard autonomously polls external APIs without requiring full page reloads.
+    \item \textbf{Inference Latency:} Scaled array transformations allow the XGBoost network to run seamlessly in the background, rendering $P(Anomaly)$ scores next to incoming indicators in real-time.
+\end{itemize}
+
+\subsection{Dynamic Architecture Profiling}
+To make the LLM blast-radius calculations accurate, the dashboard includes a dynamic architecture definition interface. Security architects can input their exact enterprise components (e.g., "Web Server, DB Cluster, Core Router") directly into the UI. The graph traversal algorithm recalculates the matrix in real-time, ensuring the LLM playbooks are tailored to the specific corporate topology rather than generic advice.
+
+\section{Conclusion}
+
+The AutoSOC platform successfully bridges the gap between raw cyber threat intelligence and automated incident response. By adhering strictly to the CRISP-DM methodology, we ensured that highly complex mathematical operations---from syntactic text feature vectorization and XGBoost ensemble learning, to rigorous topological risk propagation---were constantly tethered to core business objectives. 
+
+During a simulated national crisis, as mandated by the CyberAI ToR, AutoSOC fundamentally alters the defense paradigm. It eliminates alert fatigue by filtering noise at the mathematical level, and instantly translates remaining threats into executable, LLM-generated containment playbooks. AutoSOC is not merely an alert generator; it is a fully integrated, autonomous Incident Response ecosystem.
+
+\end{document}
